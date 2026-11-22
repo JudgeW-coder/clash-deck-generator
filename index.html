@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стань профи в Clash Royale — Генератор колод</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header class="hero">
+      <h1 class="hero__title">Стань профи в Clash Royale</h1>
+      <p class="hero__description">
+        Ты устал проигрывать? Или хочешь разнообразия? А может хочешь удивить друга и сыграть чем-то, что от тебя не ожидают? У меня есть решение — случайная мета-колода в один клик.
+      </p>
+    </header>
+
+    <section class="generator">
+      <p class="generator__prompt">Не знаешь, чем сыграть? Тогда жми на кнопку</p>
+      
+      <div class="deck-card">
+        <div class="deck-card__placeholder" id="deck-placeholder">
+          <span>?</span>
+        </div>
+        
+        <img 
+          src="" 
+          alt="Случайная колода Clash Royale" 
+          class="deck-card__image is-hidden" 
+          id="deck-image"
+        >
+      </div>
+
+      <h2 class="generator__deck-name" id="deck-name"></h2>
+
+      <button type="button" class="btn-generate" id="generate-btn">
+        Сгенерировать колоду
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
