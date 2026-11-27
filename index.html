@@ -9,6 +9,14 @@
 <body>
 
   <main class="container">
+
+    <!-- Панель с переключателем темы -->
+    <div class="top-bar">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+        🌙 Ночной режим
+      </button>
+    </div>
+
     <header class="hero">
       <h1 class="hero__title">Стань профи в Clash Royale</h1>
       <p class="hero__description">
@@ -18,26 +26,63 @@
 
     <section class="generator">
       <p class="generator__prompt">Не знаешь, чем сыграть? Тогда жми на кнопку</p>
-      
+
+      <!-- Фильтры по архетипам -->
+<div class="filters" id="filters">
+  <button type="button" class="filter-btn is-active" data-archetype="all">Все</button>
+  <button type="button" class="filter-btn" data-archetype="cycle">Цикл</button>
+  <button type="button" class="filter-btn" data-archetype="control">Контроль</button>
+  <button type="button" class="filter-btn" data-archetype="aggro">Агро</button>
+  <button type="button" class="filter-btn" data-archetype="siege">Осада</button>
+</div>
+
+<!-- Исключение карт -->
+<div class="exclude-wrapper">
+  <button type="button" class="exclude-toggle" id="exclude-toggle">
+    🚫 Исключить карты <span id="exclude-count">(0)</span>
+  </button>
+
+  <div class="exclude-panel is-hidden" id="exclude-panel">
+    <div class="exclude-panel__header">
+      <span class="exclude-panel__hint">Нажми на карты, которых у тебя нет:</span>
+      <button type="button" class="exclude-reset" id="exclude-reset">Сбросить</button>
+    </div>
+    <div class="exclude-grid" id="exclude-grid"></div>
+  </div>
+</div>
+
+      <!-- Рамка под колоду (строго закрыта до названия и кнопки) -->
       <div class="deck-card">
         <div class="deck-card__placeholder" id="deck-placeholder">
           <span>?</span>
         </div>
-        
-        <img 
-          src="" 
-          alt="Случайная колода Clash Royale" 
-          class="deck-card__image is-hidden" 
-          id="deck-image"
-        >
+        <div class="deck-grid is-hidden" id="deck-grid"></div>
       </div>
 
+      <!-- Название, средний эликсир и совет -->
       <h2 class="generator__deck-name" id="deck-name"></h2>
+      <div class="deck-meta is-hidden" id="deck-meta">
+        <span class="deck-meta__elixir" id="deck-elixir"></span>
+        <p class="deck-meta__tip" id="deck-tip"></p>
+      </div>
 
-      <button type="button" class="btn-generate" id="generate-btn">
-        Сгенерировать колоду
-      </button>
+      <!-- Кнопка генерации -->
+<!-- Кнопки действий -->
+<div class="generator__actions">
+  <button type="button" class="btn-generate" id="generate-btn">
+    Сгенерировать колоду
+  </button>
+  <button type="button" class="btn-share is-hidden" id="share-btn">
+    Поделиться
+  </button>
+</div>
     </section>
+
+    <section class="history is-hidden" id="history-section">
+      <h3 class="history__title">Последние колоды</h3>
+      <div class="history__list" id="history-list"></div>
+    </section>
+
   </main>
 
   <script src="script.js"></script>
