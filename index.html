@@ -3,87 +3,185 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Стань профи в Clash Royale — Генератор колод</title>
+  <title>Clash Royale — Премиум-генератор колод</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <main class="container">
+  <div class="app-shell">
 
-    <!-- Панель с переключателем темы -->
-    <div class="top-bar">
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
-        🌙 Ночной режим
+    <!-- Верхняя навигация -->
+    <nav class="navbar">
+      <button type="button" class="brand" id="brand-btn">
+        <span class="brand__icon">♛</span>
+        <span class="brand__text">ROYALE<span>DECKS</span></span>
       </button>
-    </div>
 
-    <header class="hero">
-      <h1 class="hero__title">Стань профи в Clash Royale</h1>
-      <p class="hero__description">
-        Ты устал проигрывать? Или хочешь разнообразия? А может хочешь удивить друга и сыграть чем-то, что от тебя не ожидают? У меня есть решение — случайная мета-колода в один клик.
-      </p>
-    </header>
+      <div class="nav-tabs">
+        <button type="button" class="nav-tab is-active" data-view="generator">
+          ⚔️ Генератор
+        </button>
+        <button type="button" class="nav-tab" data-view="favorites">
+          ❤️ Избранное <span class="nav-badge" id="nav-fav-count">0</span>
+        </button>
+      </div>
+    </nav>
 
-    <section class="generator">
-      <p class="generator__prompt">Не знаешь, чем сыграть? Тогда жми на кнопку</p>
+    <!-- ================================================= -->
+    <!-- ЭКРАН 1: ГЕНЕРАТОР КОЛОД                          -->
+    <!-- ================================================= -->
+    <div class="page-view" id="view-generator">
 
-      <!-- Фильтры по архетипам -->
-<div class="filters" id="filters">
-  <button type="button" class="filter-btn is-active" data-archetype="all">Все</button>
-  <button type="button" class="filter-btn" data-archetype="cycle">Цикл</button>
-  <button type="button" class="filter-btn" data-archetype="control">Контроль</button>
-  <button type="button" class="filter-btn" data-archetype="aggro">Агро</button>
-  <button type="button" class="filter-btn" data-archetype="siege">Осада</button>
-</div>
-
-<!-- Исключение карт -->
-<div class="exclude-wrapper">
-  <button type="button" class="exclude-toggle" id="exclude-toggle">
-    🚫 Исключить карты <span id="exclude-count">(0)</span>
-  </button>
-
-  <div class="exclude-panel is-hidden" id="exclude-panel">
-    <div class="exclude-panel__header">
-      <span class="exclude-panel__hint">Нажми на карты, которых у тебя нет:</span>
-      <button type="button" class="exclude-reset" id="exclude-reset">Сбросить</button>
-    </div>
-    <div class="exclude-grid" id="exclude-grid"></div>
-  </div>
-</div>
-
-      <!-- Рамка под колоду (строго закрыта до названия и кнопки) -->
-      <div class="deck-card">
-        <div class="deck-card__placeholder" id="deck-placeholder">
-          <span>?</span>
+      <!-- Заголовок и панель управления -->
+      <header class="bento-card hero-panel">
+        <div class="hero-panel__text">
+          <h1 class="hero__title">Стань профи в Clash Royale</h1>
+          <p class="hero__description">
+            Устал от однообразных каток или хочешь удивить соперника? Выбирай архетип, исключай лишние карты и забирай готовую мета-колоду в один клик.
+          </p>
         </div>
-        <div class="deck-grid is-hidden" id="deck-grid"></div>
-      </div>
 
-      <!-- Название, средний эликсир и совет -->
-      <h2 class="generator__deck-name" id="deck-name"></h2>
-      <div class="deck-meta is-hidden" id="deck-meta">
-        <span class="deck-meta__elixir" id="deck-elixir"></span>
-        <p class="deck-meta__tip" id="deck-tip"></p>
-      </div>
+        <div class="controls-bar">
+          <div class="filters" id="filters">
+            <button type="button" class="filter-btn is-active" data-archetype="all">Все</button>
+            <button type="button" class="filter-btn" data-archetype="cycle">Цикл</button>
+            <button type="button" class="filter-btn" data-archetype="control">Контроль</button>
+            <button type="button" class="filter-btn" data-archetype="aggro">Агро</button>
+            <button type="button" class="filter-btn" data-archetype="siege">Осада</button>
+          </div>
 
-      <!-- Кнопка генерации -->
-<!-- Кнопки действий -->
-<div class="generator__actions">
-  <button type="button" class="btn-generate" id="generate-btn">
-    Сгенерировать колоду
-  </button>
-  <button type="button" class="btn-share is-hidden" id="share-btn">
-    Поделиться
-  </button>
-</div>
-    </section>
+          <button type="button" class="exclude-toggle" id="exclude-toggle">
+            🚫 Исключить карты <span id="exclude-count">(0)</span>
+          </button>
+        </div>
 
-    <section class="history is-hidden" id="history-section">
-      <h3 class="history__title">Последние колоды</h3>
-      <div class="history__list" id="history-list"></div>
-    </section>
+        <!-- Выпадающая панель исключений -->
+        <div class="exclude-panel is-hidden" id="exclude-panel">
+          <div class="exclude-panel__header">
+            <span class="exclude-panel__hint">Нажми на карты, которых у тебя нет или которыми не хочешь играть:</span>
+            <button type="button" class="btn-danger-outline" id="exclude-reset">Сбросить</button>
+          </div>
+          <div class="exclude-grid" id="exclude-grid"></div>
+        </div>
+      </header>
 
-  </main>
+      <!-- Основная Bento-сетка -->
+      <main class="bento-grid">
+
+        <!-- Левая панель: Колода и действия -->
+        <section class="bento-card deck-stage">
+          <div class="deck-header">
+            <div class="deck-header__left">
+              <span class="archetype-pill is-hidden" id="deck-archetype"></span>
+              <h2 class="deck-title" id="deck-name">Готов к бою?</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-fav is-hidden"
+              id="fav-btn"
+              title="Добавить в избранное"
+              aria-label="Добавить в избранное"
+            >
+              🤍
+            </button>
+          </div>
+
+          <div class="deck-card">
+            <div class="deck-card__placeholder" id="deck-placeholder">
+              <span>?</span>
+              <p>Нажми кнопку ниже, чтобы собрать колоду</p>
+            </div>
+            <div class="deck-grid is-hidden" id="deck-grid"></div>
+          </div>
+
+          <!-- Легенда подсветок -->
+          <div class="legend">
+            <span class="legend__item"><i class="dot dot--evo"></i> Эволюция</span>
+            <span class="legend__item"><i class="dot dot--hero"></i> Героизм</span>
+            <span class="legend__item"><i class="dot dot--combo"></i> Эво + Героизм</span>
+          </div>
+
+          <!-- Кнопки действий -->
+          <div class="generator__actions">
+            <button type="button" class="btn-generate" id="generate-btn">
+              Сгенерировать колоду
+            </button>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-copy-game is-hidden"
+              id="copy-game-btn"
+            >
+              ⚔️ В игру
+            </a>
+            <button type="button" class="btn-share is-hidden" id="share-btn">
+              Поделиться
+            </button>
+          </div>
+        </section>
+
+        <!-- Правая колонка: Статистика и Совет -->
+        <aside class="side-panels">
+          <div class="bento-card stat-card">
+            <span class="stat-card__label">Средний эликсир</span>
+            <div class="stat-card__value" id="deck-elixir">—</div>
+            <span class="stat-card__sub">Оптимальный баланс цикла</span>
+          </div>
+
+          <div class="bento-card tip-card">
+            <span class="tip-card__label">📜 Тактика и план на игру</span>
+            <p class="tip-card__text" id="deck-tip">
+              После генерации здесь появится краткая стратегия: как защищаться, чем давить и когда выходить в контратаку.
+            </p>
+          </div>
+        </aside>
+
+      </main>
+
+      <!-- История последних 5 колод -->
+      <section class="bento-card history is-hidden" id="history-section">
+        <div class="section-head">
+          <h3 class="section-head__title">🕒 Последние 5 колод</h3>
+        </div>
+        <div class="history__list" id="history-list"></div>
+      </section>
+
+    </div>
+
+    <!-- ================================================= -->
+    <!-- ЭКРАН 2: ИЗБРАННЫЕ КОЛОДЫ                         -->
+    <!-- ================================================= -->
+    <div class="page-view is-hidden" id="view-favorites">
+
+      <header class="bento-card fav-hero">
+        <div>
+          <h1 class="hero__title">Избранные колоды</h1>
+          <p class="hero__description">
+            Твоя личная коллекция сохранённых сборок. Копируй любую прямо в Clash Royale или делись с друзьями.
+          </p>
+        </div>
+        <button type="button" class="btn-danger-outline is-hidden" id="clear-favorites-btn">
+          🗑️ Очистить избранное
+        </button>
+      </header>
+
+      <!-- Пустое состояние -->
+      <section class="bento-card empty-state is-hidden" id="favorites-empty">
+        <div class="empty-state__icon">🤍</div>
+        <h2>В избранном пока пусто</h2>
+        <p>Нажми на сердечко рядом с понравившейся колодой в генераторе, и она сразу появится здесь.</p>
+        <button type="button" class="btn-generate" id="go-generator-btn">
+          Перейти к генератору
+        </button>
+      </section>
+
+      <!-- Сетка сохранённых колод -->
+      <section class="favorites-grid" id="favorites-page-grid"></section>
+
+    </div>
+
+  </div>
 
   <script src="script.js"></script>
 </body>
